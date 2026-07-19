@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SmartFlip Kids</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="main-menu" class="screen">
+        <h1>SmartFlip Kids</h1>
+        <p>Pilih Mode Bermainmu:</p>
+        <div class="menu-buttons">
+            <button onclick="startGame('bahasa')">🔤 Mode Bahasa</button>
+            <button onclick="startGame('hitung')">🔢 Mode Hitung</button>
+            <button onclick="startGame('pengetahuan')">🌍 Mode Pengetahuan</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <button onclick="backToMenu()" class="btn-back">⬅ Menu</button>
+            <div id="score-board">Klik: <span id="click-count">0</span></div>
+        </div>
+        
+        <div id="game-board" class="game-board"></div>
+    </div>
+
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 Horeee! Kamu Menang! 🎉</h2>
+            <p>Kamu menyelesaikan game dengan <span id="final-clicks">0</span> klik.</p>
+            <button onclick="backToMenu()">Main Lagi</button>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+/* 🚫 LAPIS 1: TAMENG ANTI-SWIPE REFRESH & ANTI-SCROLL UNIVERSAL */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;       /* Kunci fitur tarik-untuk-refresh browser/webview */
+    touch-action: none;               /* Matikan scroll & double-tap zoom bawaan layar */
+    user-select: none;                /* Mencegah teks ter-blok biru saat ditekan lama */
+    -webkit-user-select: none;
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container Layar Utama */
+.screen {
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Class pembantu untuk menyembunyikan elemen */
+.hidden { display: none !important; }
+
+/* 🏠 visual Menu Utama */
+h1 { 
+    color: #2c3e50; 
+    margin-bottom: 25px; 
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 0px #fff;
+}
+p {
+    color: #57606f;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+.menu-buttons { width: 100%; max-width: 400px; }
+.menu-buttons button {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 18px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    cursor: pointer;
+    box-shadow: 0 6px 0px #b2bec3, 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.1s ease;
+}
+/* Efek tombol mantul pas ditekan */
+.menu-buttons button:active { 
+    transform: translateY(4px); 
+    box-shadow: 0 2px 0px #b2bec3, 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* 🎮 Atasan Layar Game (Header) */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+    margin-bottom: 15px;
+}
+.btn-back { 
+    padding: 10px 20px; 
+    border-radius: 12px; 
+    border: none; 
+    cursor: pointer; 
+    font-weight: bold; 
+    background: #ffffff;
+    box-shadow: 0 4px 0px #b2bec3;
+    color: #2c3e50;
+}
+.btn-back:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px #b2bec3;
+}
+#score-board { 
+    font-size: 1.3rem; 
+    font-weight: bold; 
+    color: #2c3e50;
+    background: #ffffff;
+    padding: 8px 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 0px #b2bec3;
+}
+
+/* 🔄 PAPAN GAME: AUTO-ROTATE SYSTEM UTAMA */
+.game-board {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    max-width: 650px;
+    height: 75vh;                    /* Membatasi tinggi papan agar tidak melebihi layar */
+    perspective: 1000px;             /* Memberikan efek kedalaman 3D saat kartu berputar */
+}
+
+/* 📱 Layout ketika HP diposisikan TEGAK (Portrait) */
+@media (orientation: portrait) {
+    .game-board {
+        grid-template-columns: repeat(3, 1fr); /* Otomatis jadi 3 Kolom x 4 Baris */
+    }
+}
+
+/* 💻 Layout ketika HP diposisikan MIRING / LAPTOP (Landscape) */
+@media (orientation: landscape) {
+    .game-board {
+        grid-template-columns: repeat(4, 1fr); /* Otomatis jadi 4 Kolom x 3 Baris */
+    }
+}
+
+/* 🃏 Wadah Kartu & Mekanik Putar 3D */
+.memory-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi putar balik agak membal sedikit */
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+.memory-card.flip { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    position: absolute;
+    border-radius: 16px;
+    backface-visibility: hidden;     /* Menyembunyikan bagian belakang sisi kartu saat berputar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    word-break: break-word;          /* Memastikan teks panjang tidak keluar dari batas kartu */
+}
+
+/* Sisi Depan Kartu (Isi Konten/Soal) */
+.card-front {
+    background-color: #ffffff;
+    color: #2c3e50;
+    transform: rotateY(180deg);      /* Posisi awal menghadap ke belakang */
+    border: 4px solid #74b9ff;
+}
+
+/* Sisi Belakang Kartu (Tanda Tanya Misterius) */
+.card-back {
+    background-color: #ff7675;
+    color: white;
+    font-size: 2.5rem;
+    border: 4px solid #ffffff;
+}
+
+/* 🏆 Popup/Modal Kemenangan */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(44, 62, 80, 0.8);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100;
+}
+.modal-content {
+    background: white; 
+    padding: 35px; 
+    border-radius: 25px; 
+    text-align: center;
+    width: 85%; 
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.modal-content h2 { color: #2ecc71; margin-bottom: 10px; }
+.modal-content p { color: #2c3e50; margin-bottom: 20px; }
+.modal-content button {
+    padding: 12px 30px; 
+    font-size: 1.1rem; 
+    border: none;
+    border-radius: 15px; 
+    background: #2ecc71; 
+    color: white; 
+    cursor: pointer; 
+    font-weight: bold;
+    box-shadow: 0 4px 0px #27ae60;
+}
+.modal-content button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px #27ae60;
+}
